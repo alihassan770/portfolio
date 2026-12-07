@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Hassan : Python / Odoo Engineer</title>
+<meta name="description" content="Portfolio of Ali Hassan, Python and Odoo engineer. Multi-tenant SaaS on Odoo, AI pipelines, automated verification tooling and Flutter LAN multiplayer games.">
+<meta name="author" content="Ali Hassan">
+<meta property="og:title" content="Ali Hassan : Python / Odoo Engineer">
+<meta property="og:description" content="Multi-tenant SaaS on Odoo, AI pipelines, automated verification tooling.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230B3D6B'/><text y='70' x='50' text-anchor='middle' font-size='56' font-family='system-ui' font-weight='700' fill='%23F5A623'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   tokens
+   ============================================================ */
+:root {
+  color-scheme: light dark;
+
+  --bg:         #fbfcfd;
+  --bg-soft:    #f2f5f8;
+  --bg-card:    #ffffff;
+  --bg-sunken:  #eef2f6;
+  --fg:         #0f1419;
+  --fg-muted:   #4d5969;
+  --fg-faint:   #8793a4;
+  --line:       #e0e6ed;
+  --line-soft:  #edf1f5;
+  --accent:     #0B3D6B;
+  --accent-ink: #0B3D6B;
+  --amber:      #B4700E;
+  --glow-a:     rgba(11, 61, 107, 0.10);
+  --glow-b:     rgba(245, 166, 35, 0.10);
+  --shadow:     0 1px 2px rgba(16,24,40,.04), 0 8px 28px -12px rgba(16,24,40,.12);
+  --shadow-lift:0 2px 4px rgba(16,24,40,.05), 0 18px 46px -16px rgba(16,24,40,.20);
+  --nav-bg:     rgba(251, 252, 253, 0.82);
+
+  --radius:   16px;
+  --radius-s: 10px;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --maxw: 1080px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #0a0e14;
+    --bg-soft:   #0f141c;
+    --bg-card:   #121923;
+    --bg-sunken: #0d131b;
+    --fg:        #e8eef6;
+    --fg-muted:  #9bacc1;
+    --fg-faint:  #68788c;
+    --line:      #1e2835;
+    --line-soft: #18212c;
+    --accent:    #6BB6F0;
+    --accent-ink:#8ecbff;
+    --amber:     #F5A623;
+    --glow-a:    rgba(107, 182, 240, 0.13);
+    --glow-b:    rgba(245, 166, 35, 0.10);
+    --shadow:    0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+    --shadow-lift:0 2px 6px rgba(0,0,0,.35), 0 22px 52px -18px rgba(0,0,0,.75);
+    --nav-bg:    rgba(10, 14, 20, 0.80);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:        #0a0e14;
+  --bg-soft:   #0f141c;
+  --bg-card:   #121923;
+  --bg-sunken: #0d131b;
+  --fg:        #e8eef6;
+  --fg-muted:  #9bacc1;
+  --fg-faint:  #68788c;
+  --line:      #1e2835;
+  --line-soft: #18212c;
+  --accent:    #6BB6F0;
+  --accent-ink:#8ecbff;
+  --amber:     #F5A623;
+  --glow-a:    rgba(107, 182, 240, 0.13);
+  --glow-b:    rgba(245, 166, 35, 0.10);
+  --shadow:    0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+  --shadow-lift:0 2px 6px rgba(0,0,0,.35), 0 22px 52px -18px rgba(0,0,0,.75);
+  --nav-bg:    rgba(10, 14, 20, 0.80);
+}
+
+/* ============================================================
+   base
+   ============================================================ */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.68;
+  letter-spacing: -0.003em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+a { color: var(--accent-ink); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+img { max-width: 100%; display: block; }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--bg-sunken);
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--line-soft);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection { background: var(--amber); color: #0a0e14; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+/* reveal on scroll */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.22,.8,.3,1), transform .6s cubic-bezier(.22,.8,.3,1); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv { opacity: 1; transform: none; transition: none; }
+  * { animation: none !important; }
+}
+
+/* ============================================================
+   progress + nav
+   ============================================================ */
+#progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--amber));
+  z-index: 100; transition: width .1s linear;
+}
+nav {
+  position: sticky; top: 0; z-index: 90;
+  background: var(--nav-bg);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .25s ease;
+}
+nav.stuck { border-bottom-color: var(--line); }
+.nav-inner {
+  max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
+  height: 60px; display: flex; align-items: center; gap: 20px;
+}
+.brand {
+  font-weight: 700; letter-spacing: -0.02em; font-size: 0.98rem;
+  color: var(--fg); text-decoration: none; white-space: nowrap;
+  display: flex; align-items: center; gap: 9px;
+}
+.brand:hover { text-decoration: none; }
+.brand .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--amber));
+  flex: none;
+}
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-links a {
+  font-size: 0.86rem; color: var(--fg-muted); padding: 6px 11px;
+  border-radius: 8px; transition: background .18s, color .18s; white-space: nowrap;
+}
+.nav-links a:hover { background: var(--bg-sunken); color: var(--fg); text-decoration: none; }
+.nav-links a.active { color: var(--accent-ink); background: var(--bg-sunken); }
+#themeBtn {
+  margin-left: 6px; flex: none;
+  width: 34px; height: 34px; border-radius: 9px;
+  border: 1px solid var(--line); background: var(--bg-card); color: var(--fg-muted);
+  cursor: pointer; display: grid; place-items: center; padding: 0;
+  transition: border-color .18s, color .18s, transform .18s;
+}
+#themeBtn:hover { border-color: var(--accent); color: var(--accent-ink); transform: translateY(-1px); }
+#themeBtn svg { width: 16px; height: 16px; }
+.icon-sun { display: none; }
+:root[data-theme="dark"] .icon-sun { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-sun { display: block; }
+  :root:not([data-theme="light"]) .icon-moon { display: none; }
+}
+@media (max-width: 800px) { .nav-links { display: none; } #themeBtn { margin-left: auto; } }
+
+/* ============================================================
+   hero
+   ============================================================ */
+header {
+  position: relative;
+  padding: 90px 0 76px;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+header::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(760px 420px at 12% -8%, var(--glow-a), transparent 62%),
+    radial-gradient(620px 380px at 92% 8%,  var(--glow-b), transparent 60%);
+  pointer-events: none;
+}
+header::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0);
+  background-size: 28px 28px;
+  opacity: .5;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+header .wrap { position: relative; z-index: 1; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 0.73rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--fg-muted);
+  background: var(--bg-card); border: 1px solid var(--line);
+  padding: 5px 13px; border-radius: 99px; margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.badge .pulse {
+  width: 7px; height: 7px; border-radius: 50%; background: #22c55e; flex: none;
+  box-shadow: 0 0 0 0 rgba(34,197,94,.55); animation: pulse 2.4s infinite;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(34,197,94,.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(34,197,94,0); }
+  100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+}
+
+h1 {
+  font-size: clamp(2.5rem, 7.5vw, 4.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  margin: 0 0 6px;
+  font-weight: 800;
+}
+.h1-sub {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 0 0 22px;
+  background: linear-gradient(100deg, var(--accent) 10%, var(--amber) 90%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.tagline {
+  font-size: clamp(1.02rem, 2.2vw, 1.14rem);
+  color: var(--fg-muted);
+  max-width: 60ch;
+  margin: 0 0 32px;
+}
+.tagline strong { color: var(--fg); font-weight: 600; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.9rem; font-weight: 550;
+  padding: 10px 18px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg-card); color: var(--fg);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+  box-shadow: var(--shadow);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); text-decoration: none; border-color: var(--accent); }
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, var(--amber)));
+  border-color: transparent; color: #fff;
+}
+:root[data-theme="dark"] .btn.primary { color: #06101c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #06101c; } }
+.btn svg { width: 15px; height: 15px; flex: none; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 44px;
+  box-shadow: var(--shadow);
+}
+.stat { background: var(--bg-card); padding: 20px 22px; transition: background .2s; }
+.stat:hover { background: var(--bg-soft); }
+.stat b {
+  display: block; font-size: 1.62rem; font-weight: 700;
+  letter-spacing: -0.035em; line-height: 1.18;
+  font-variant-numeric: tabular-nums;
+}
+.stat small {
+  display: block; color: var(--fg-faint); font-size: 0.7rem;
+  font-family: var(--mono); letter-spacing: .07em;
+  text-transform: uppercase; margin-top: 4px;
+}
+
+/* ============================================================
+   sections
+   ============================================================ */
+section { padding: 84px 0 0; }
+.section-head { margin-bottom: 42px; }
+.section-num {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: .14em;
+  color: var(--amber); font-weight: 500; display: block; margin-bottom: 7px;
+}
+.section-head h2 {
+  font-size: clamp(1.6rem, 3.6vw, 2.05rem);
+  letter-spacing: -0.035em; margin: 0 0 6px; font-weight: 700;
+}
+.section-head p { margin: 0; color: var(--fg-faint); font-size: 0.92rem; font-family: var(--mono); }
+.rule { height: 1px; background: linear-gradient(90deg, var(--line), transparent); margin-top: 20px; }
+
+/* ============================================================
+   project card
+   ============================================================ */
+.project {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  margin-bottom: 36px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: box-shadow .3s, border-color .3s, transform .3s;
+}
+.project:hover { box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.project::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--amber));
+  opacity: 0; transition: opacity .3s;
+}
+.project:hover::before { opacity: 1; }
+.project-body { padding: 32px 32px 26px; }
+@media (max-width: 620px) { .project-body { padding: 24px 19px 20px; } }
+
+.project-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 18px; flex-wrap: wrap; margin-bottom: 4px;
+}
+.title-line { display: flex; align-items: baseline; gap: 13px; }
+.pnum {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 500;
+  color: var(--fg-faint); letter-spacing: .06em; flex: none;
+}
+.project h3 { font-size: 1.42rem; margin: 0; letter-spacing: -0.032em; font-weight: 700; }
+.role {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--fg-faint);
+  white-space: nowrap; padding-top: 7px;
+}
+.summary { color: var(--fg-muted); margin: 12px 0 22px; max-width: 76ch; font-size: 1.01rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 24px; }
+.chip {
+  font-family: var(--mono); font-size: 0.72rem;
+  padding: 4px 10px; border-radius: 7px;
+  background: var(--bg-sunken); border: 1px solid var(--line-soft);
+  color: var(--fg-muted); white-space: nowrap;
+  transition: border-color .18s, color .18s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--radius-s);
+  overflow: hidden; margin: 0 0 24px;
+}
+.metric { background: var(--bg-sunken); padding: 14px 16px; }
+.metric b {
+  display: block; font-size: 1.16rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.028em;
+  color: var(--accent-ink);
+}
+.metric small {
+  display: block; font-family: var(--mono); font-size: 0.65rem;
+  color: var(--fg-faint); text-transform: uppercase;
+  letter-spacing: .07em; margin-top: 3px;
+}
+
+.detail { margin: 0 0 22px; }
+.detail h4 {
+  font-family: var(--mono); font-size: 0.71rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--amber);
+  margin: 0 0 12px; font-weight: 500;
+}
+.detail ul { margin: 0; padding: 0; list-style: none; }
+.detail li {
+  margin-bottom: 13px; color: var(--fg-muted);
+  padding-left: 20px; position: relative;
+}
+.detail li::before {
+  content: ""; position: absolute; left: 2px; top: .68em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent); opacity: .55;
+}
+.detail li strong { color: var(--fg); font-weight: 600; }
+
+.diagram {
+  font-family: var(--mono); font-size: 0.76rem; line-height: 1.78;
+  background: var(--bg-sunken); border: 1px solid var(--line);
+  border-radius: var(--radius-s); padding: 18px 20px; margin: 0 0 24px;
+  color: var(--fg-muted); overflow-x: auto; white-space: pre;
+}
+
+/* figures */
+.figures { display: grid; gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+.figures.two  { grid-template-columns: repeat(2, 1fr); }
+.figures.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 760px) { .figures.two, .figures.four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .figures.two, .figures.four { grid-template-columns: 1fr; } }
+figure { margin: 0; background: var(--bg-sunken); position: relative; overflow: hidden; }
+figure img { width: 100%; height: auto; cursor: zoom-in; transition: transform .45s cubic-bezier(.2,.7,.3,1); }
+figure:hover img { transform: scale(1.025); }
+figcaption {
+  font-family: var(--mono); font-size: 0.68rem; color: var(--fg-faint);
+  padding: 9px 13px 11px; letter-spacing: .04em; position: relative;
+  background: var(--bg-sunken);
+}
+
+.links {
+  display: flex; gap: 18px; flex-wrap: wrap; align-items: center;
+  font-family: var(--mono); font-size: 0.8rem;
+  border-top: 1px solid var(--line-soft); padding-top: 18px;
+}
+.links .private { color: var(--fg-faint); display: inline-flex; align-items: center; gap: 6px; }
+.links .private::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--fg-faint); opacity: .6;
+}
+
+/* ============================================================
+   small cards
+   ============================================================ */
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+.card {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--bg-card); padding: 26px 24px;
+  display: flex; flex-direction: column;
+  box-shadow: var(--shadow);
+  transition: transform .28s, box-shadow .28s, border-color .28s;
+}
+.card:hover {
+  transform: translateY(-3px); box-shadow: var(--shadow-lift);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+.card h3 { font-size: 1.14rem; margin: 0 0 5px; font-weight: 700; letter-spacing: -0.028em; }
+.card .sub {
+  font-family: var(--mono); font-size: 0.7rem; color: var(--fg-faint);
+  letter-spacing: .06em; text-transform: uppercase; margin-bottom: 15px;
+}
+.card p { color: var(--fg-muted); font-size: 0.94rem; margin: 0 0 16px; }
+.card ul { margin: 0 0 18px; padding: 0; list-style: none; }
+.card li {
+  color: var(--fg-muted); font-size: 0.9rem; margin-bottom: 10px;
+  padding-left: 17px; position: relative;
+}
+.card li::before {
+  content: ""; position: absolute; left: 1px; top: .64em;
+  width: 4px; height: 4px; border-radius: 50%; background: var(--amber); opacity: .7;
+}
+.card .foot {
+  margin-top: auto; border-top: 1px solid var(--line-soft); padding-top: 14px;
+  font-family: var(--mono); font-size: 0.72rem; color: var(--fg-faint);
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+
+/* ============================================================
+   rows (client work + background)
+   ============================================================ */
+.rows {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow);
+}
+.row {
+  display: grid; grid-template-columns: 220px 1fr;
+  border-bottom: 1px solid var(--line-soft); background: var(--bg-card);
+  transition: background .2s;
+}
+.row:last-child { border-bottom: 0; }
+.row:hover { background: var(--bg-soft); }
+.row > div { padding: 17px 22px; }
+.row-name {
+  font-weight: 600; background: var(--bg-sunken);
+  border-right: 1px solid var(--line-soft); font-size: 0.96rem;
+}
+.row-name .when {
+  display: block; font-weight: 400; font-size: 0.74rem;
+  color: var(--fg-faint); font-family: var(--mono); margin-top: 3px;
+}
+.row-desc { color: var(--fg-muted); font-size: 0.94rem; }
+@media (max-width: 620px) {
+  .row { grid-template-columns: 1fr; }
+  .row-name { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+}
+
+/* ============================================================
+   stack
+   ============================================================ */
+.skillgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.skillgroup { background: var(--bg-card); padding: 24px 24px 26px; transition: background .2s; }
+.skillgroup:hover { background: var(--bg-soft); }
+.skillgroup h4 {
+  font-family: var(--mono); font-size: 0.71rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--amber); margin: 0 0 11px; font-weight: 500;
+}
+.skillgroup p { margin: 0; color: var(--fg-muted); font-size: 0.93rem; }
+
+.note {
+  font-size: 0.95rem; color: var(--fg-muted);
+  border-left: 2px solid var(--amber); padding: 2px 0 2px 18px;
+  margin: 0 0 30px; max-width: 86ch;
+}
+
+/* ============================================================
+   footer
+   ============================================================ */
+footer {
+  margin-top: 96px; border-top: 1px solid var(--line);
+  background: var(--bg-soft); padding: 48px 0 42px; position: relative; overflow: hidden;
+}
+footer::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(620px 240px at 50% 0%, var(--glow-a), transparent 70%);
+  pointer-events: none;
+}
+.footer-inner { position: relative; display: flex; justify-content: space-between; gap: 22px; flex-wrap: wrap; align-items: center; }
+.footer-inner .who { font-weight: 650; letter-spacing: -0.02em; }
+.footer-inner .who span { display: block; font-weight: 400; font-size: 0.84rem; color: var(--fg-faint); font-family: var(--mono); margin-top: 3px; }
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: 0.84rem; }
+
+/* ============================================================
+   lightbox
+   ============================================================ */
+#lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(6, 10, 16, .93);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+  padding: 28px; cursor: zoom-out;
+}
+#lightbox.open { display: flex; }
+#lightbox img { max-width: 100%; max-height: 88vh; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+#lightbox .cap {
+  position: absolute; bottom: 20px; left: 0; right: 0; text-align: center;
+  font-family: var(--mono); font-size: 0.78rem; color: #cbd6e4;
+}
+#lightbox .close {
+  position: absolute; top: 18px; right: 22px;
+  width: 38px; height: 38px; border-radius: 10px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  color: #fff; font-size: 20px; cursor: pointer; line-height: 1;
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="dot"></span>Ali Hassan</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#mobile">Mobile</a>
+      <a href="#client">Client</a>
+      <a href="#stack">Stack</a>
+      <a href="#background">Background</a>
+    </div>
+    <button id="themeBtn" aria-label="Toggle colour theme" title="Toggle colour theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <span class="badge"><span class="pulse"></span>Lahore, Pakistan &middot; open to remote work</span>
+    <h1>Ali Hassan</h1>
+    <p class="h1-sub">Python &amp; Odoo Engineer</p>
+    <p class="tagline">
+      I build the parts of a product that have to be right when nobody is
+      watching: <strong>multi-tenant provisioning</strong>, tax and compliance
+      layers, <strong>AI pipelines whose output is checkable</strong>, and
+      verification tooling that runs before a human looks.
+    </p>
+
+    <div class="cta">
+      <a class="btn primary" href="#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        See the work
+      </a>
+      <a class="btn" href="mailto:mehar4276@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+        mehar4276@gmail.com
+      </a>
+      <a class="btn" href="https://github.com/alihassan770" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+        alihassan770
+      </a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>4+ yrs</b><small>Python / Odoo</small></div>
+      <div class="stat"><b>16 to 20</b><small>Odoo versions shipped</small></div>
+      <div class="stat"><b>7</b><small>Products built</small></div>
+      <div class="stat"><b>~95k</b><small>Lines of own code</small></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ SELECTED WORK ============ -->
+<section id="work">
+  <div class="section-head rv">
+    <span class="section-num">01 / SELECTED WORK</span>
+    <h2>Products, not exercises</h2>
+    <p>four systems, designed and built end to end</p>
+    <div class="rule"></div>
+  </div>
+
+  <!-- ---------- HST POS ---------- -->
+  <article class="project rv">
+    <div class="project-body">
+      <div class="project-top">
+        <div class="title-line"><span class="pnum">01</span><h3>HST POS</h3></div>
+        <div class="role">Sole engineer &middot; 2025 to present</div>
+      </div>
+      <p class="summary">
+        A multi-tenant Point of Sale and restaurant SaaS for Pakistan, built on
+        Odoo 19 Community. A shop owner signs up on a web page and is selling on
+        a branded till about a minute later, on their own private database, with
+        the Odoo name nowhere on screen.
+      </p>
+
+      <div class="chips">
+        <span class="chip">Odoo 19 / 20</span>
+        <span class="chip">Python</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">Docker</span>
+        <span class="chip">nginx</span>
+        <span class="chip">OWL</span>
+        <span class="chip">SCSS</span>
+        <span class="chip">Playwright</span>
+        <span class="chip">DeepSeek Vision</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><b>~8 s</b><small>Tenant provisioning</small></div>
+        <div class="metric"><b>107 MB</b><small>Idle tenant container</small></div>
+        <div class="metric"><b>27k</b><small>Lines written</small></div>
+        <div class="metric"><b>26 + 6</b><small>Layouts, colourways</small></div>
+      </div>
+
+      <div class="diagram">                      :8069 public
+browser  ──────────────────▶  nginx router (container)
+                                   │
+       videtea.&lt;domain&gt;  ──────────┼──▶  hst_t_videtea    capped
+       khanbakery.&lt;domain&gt; ────────┼──▶  shared Odoo      uncapped
+                                   │
+ portal ──────▶ :8080 console ─────┘
+                       │
+                       └──▶  PostgreSQL, one database per tenant</div>
+
+      <div class="detail">
+        <h4>What I designed and built</h4>
+        <ul>
+          <li><strong>Database per tenant, provisioned in about 8 seconds.</strong>
+          A prepared template database is cloned with <code>CREATE DATABASE … TEMPLATE</code>,
+          the filestore copied, a fresh <code>dbuuid</code> issued, then company
+          details, branch, receipt prefixes, SSO secret, till limit and catalogue
+          written in. Three templates cover retail, quick service and restaurant.</li>
+
+          <li><strong>Stateless tenant containers with real cgroup caps.</strong>
+          The image carries no Odoo code and no Python packages, only the shared
+          libraries the compiled wheels link against. The Odoo tree and its
+          virtualenv are bind mounted read only at the same absolute path they
+          have on the host, so replacing one addon directory updates every client
+          at once. Containers reach PostgreSQL over a mounted unix socket, so no
+          TCP port is opened and <code>pg_hba.conf</code> is untouched. Each one
+          pins <code>db_name</code> and <code>dbfilter</code> to a single database,
+          so no Host header can move it to another tenant.</li>
+
+          <li><strong>A five step signup wizard that reads its limits off the
+          plan the user picked,</strong> not off a table in the JavaScript, so a
+          price change on the cards can never leave the two disagreeing. A client
+          can be a cafe and a pharmacy at once; the starter catalogues of every
+          selected business type merge under namespaced keys.</li>
+
+          <li><strong>Three routes to a stocked till.</strong> Ready made menus
+          per business type, an empty start, or photographs of the shop's real
+          menu read by a vision model. All three land in the same shape. Menu
+          lines carrying sizes become one product with Odoo variants rather than
+          three separate products, with the template priced at the cheapest size
+          and each variant carrying the difference.</li>
+
+          <li><strong>Pakistani tax identity on every receipt.</strong> NTN, STRN
+          and PRA registration live in dedicated fields, with the fiscal province
+          deciding which authority an invoice belongs to. Core's tax blocks were
+          kept intact through the receipt redesign and verified by rendering a
+          real order four ways. Live FBR Digital Invoicing filing is specified
+          and scheduled, not yet shipped.</li>
+
+          <li><strong>Theming against Odoo's real classes, with no core template
+          forked.</strong> 26 candidate layouts and 6 colourways were produced as
+          working mockups before one was chosen, then implemented as OWL component
+          patches and SCSS, so upstream fixes keep flowing in.</li>
+
+          <li><strong>Security boundaries that assume the UI is not the only
+          path.</strong> Plan limits are enforced in the ORM on create, copy and
+          unlink. SSO tokens are HMAC-SHA256, single use, 60 second TTL, with
+          replay protection and a per-tenant secret. The admin panel answers on
+          one hostname and returns 404, not 403, everywhere else. Deletion takes
+          a backup first and requires the slug retyped.</li>
+        </ul>
+      </div>
+
+      <div class="links">
+        <span class="private">Private commercial product</span>
+        <span class="private">Screenshots are from the design set I produced</span>
+      </div>
+    </div>
+
+    <div class="figures two">
+      <figure>
+        <img src="assets/pos-aurora.png" alt="Dark themed point of sale till with a vertical category rail, product grid and order panel" loading="lazy" data-cap="Aurora Midnight: side rail layout, the one shipped">
+        <figcaption>Aurora Midnight: side rail layout, the one shipped</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/pos-bistro.png" alt="Light ivory themed till with favourites bar and order panel" loading="lazy" data-cap="Bistro Ivory: same layout, different colourway">
+        <figcaption>Bistro Ivory: same layout, different colourway</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/pos-graphite.png" alt="Graphite and amber themed point of sale screen" loading="lazy" data-cap="Graphite Amber">
+        <figcaption>Graphite Amber</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/pos-plum.png" alt="Royal plum themed point of sale screen" loading="lazy" data-cap="Royal Plum">
+        <figcaption>Royal Plum</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ---------- MODEL FORGE ---------- -->
+  <article class="project rv">
+    <div class="project-body">
+      <div class="project-top">
+        <div class="title-line"><span class="pnum">02</span><h3>Model Forge</h3></div>
+        <div class="role">Sole engineer &middot; 2025</div>
+      </div>
+      <p class="summary">
+        A photograph or supplier spec sheet goes in; a fully editable 3D model
+        comes out, in which every part is its own selectable object, together
+        with a bill of materials that cannot disagree with the geometry.
+      </p>
+
+      <div class="chips">
+        <span class="chip">FastAPI</span>
+        <span class="chip">Python 3.12</span>
+        <span class="chip">psycopg3</span>
+        <span class="chip">Blender headless</span>
+        <span class="chip">Anthropic SDK</span>
+        <span class="chip">DeepSeek</span>
+        <span class="chip">Jinja2</span>
+        <span class="chip">S3</span>
+        <span class="chip">Railway</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><b>34.6k</b><small>Lines in forge/</small></div>
+        <div class="metric"><b>87</b><small>Python modules</small></div>
+        <div class="metric"><b>5</b><small>Export formats</small></div>
+        <div class="metric"><b>114</b><small>Commits</small></div>
+      </div>
+
+      <div class="diagram">upload ──▶ magic byte detection ──▶ storage
+                                  │
+                photo ────────────┴──────────── pdf
+                   │                             │
+                   │                  text layer + page rasters
+                   └──────────────┬──────────────┘
+                                  ▼
+                   LLM ──▶ PartSpec (JSON, schema validated)
+                                  │
+             ┌────────────────────┴────────────────────┐
+             ▼                                         ▼
+    missing dimensions                        one dimension resolver
+    ──▶ questions, each with a crop                │          │
+    ──▶ answers ──▶ new spec revision              ▼          ▼
+                                             Blender build   bill of
+                                             one object      materials
+                                             per part
+                                                  │
+                                    blend · fbx · obj · glb · stl
+                                       + 4 preview renders</div>
+
+      <div class="detail">
+        <h4>The two decisions everything else follows from</h4>
+        <ul>
+          <li><strong>The model writes a specification, never code.</strong> The
+          LLM returns a schema validated PartSpec describing parts, dimensions,
+          materials and joints. Version controlled Python turns that into
+          geometry. The alternative, asking for <code>bpy</code> code and running
+          it, would mean executing model authored code on the server and would
+          make the geometry unreviewable and different every run. With a spec,
+          the same spec always builds the same model, the spec is diffable, and a
+          wrong number is visible before anything is built. No model authored code
+          is ever executed.</li>
+
+          <li><strong>Blender runs headless as a subprocess, not over a live
+          session.</strong> <code>blender --background --factory-startup --python
+          build.py</code>. A GUI session with a socket open is single user, so two
+          people collide, and its whole purpose is running code the model wrote.</li>
+        </ul>
+      </div>
+
+      <div class="detail">
+        <h4>Engineering decisions worth naming</h4>
+        <ul>
+          <li><strong>One dimension resolver, shared by the builder and the
+          bill.</strong> When each had its own, a leg was built 70 x 70 x 735 mm
+          and costed as 800 x 735 x 70 mm, putting the estimated weight at 170 kg.
+          Sharing the module is what makes "the bill cannot disagree with the
+          model" structural rather than a promise.</li>
+
+          <li><strong>Every answer creates a new spec revision rather than editing
+          the last,</strong> so what was read, what was corrected, by whom and when
+          stays inspectable. Editing in place would make a wrong model impossible
+          to explain.</li>
+
+          <li><strong>Questions carry a crop of the exact region they ask
+          about,</strong> and specs record which image each measurement came from,
+          because cropping the wrong picture is worse than cropping none: the
+          person then measures the wrong leg.</li>
+
+          <li><strong>Multi-tenant from the first migration.</strong> An
+          <code>org_id</code> on every table, per organisation API keys held
+          Fernet encrypted, argon2id password hashing, three role RBAC, an audit
+          log, and password reset that does not require email to be configured.</li>
+        </ul>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/alihassan770/LLM-model-forge" target="_blank" rel="noopener">github.com/alihassan770/LLM-model-forge</a>
+        <span class="private">Main repository is private</span>
+      </div>
+    </div>
+
+    <div class="figures four">
+      <figure>
+        <img src="assets/forge-perspective.png" alt="Rendered 3D bar cart, perspective view" loading="lazy" data-cap="Model Forge output: perspective">
+        <figcaption>perspective</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/forge-front.png" alt="Rendered 3D bar cart, front view" loading="lazy" data-cap="Model Forge output: front">
+        <figcaption>front</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/forge-side.png" alt="Rendered 3D bar cart, side view" loading="lazy" data-cap="Model Forge output: side">
+        <figcaption>side</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/forge-top.png" alt="Rendered 3D bar cart, top view" loading="lazy" data-cap="Model Forge output: top">
+        <figcaption>top</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- ---------- QA GATE ---------- -->
+  <article class="project rv">
+    <div class="project-body">
+      <div class="project-top">
+        <div class="title-line"><span class="pnum">03</span><h3>Odoo QA Gate</h3></div>
+        <div class="role">Sole engineer &middot; 2025</div>
+      </div>
+      <p class="summary">
+        An automated verification stage between "the developer says it is done"
+        and "a human looks at it". It takes an Odoo <code>project.task</code>
+        plus a git diff, runs against the client's own managed staging instance
+        on their real data and real installed modules, and returns a verdict with
+        an evidence bundle. It is a gate, not a test runner: a test runner answers
+        "did my tests pass", and the question the business has is "is this safe to
+        show the client".
+      </p>
+
+      <div class="chips">
+        <span class="chip">FastAPI</span>
+        <span class="chip">Playwright</span>
+        <span class="chip">JSON-RPC</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">GitHub API</span>
+        <span class="chip">Jinja2</span>
+        <span class="chip">Railway</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><b>158</b><small>Tests passing</small></div>
+        <div class="metric"><b>13.6k</b><small>Lines in qa_gate/</small></div>
+        <div class="metric"><b>48</b><small>Python modules</small></div>
+        <div class="metric"><b>61 pp</b><small>Design document</small></div>
+      </div>
+
+      <div class="detail">
+        <h4>The constraint that shaped it</h4>
+        <ul>
+          <li><strong>Clients run on managed hosts that will not let you clone a
+          database.</strong> Odoo.sh, Cloudpepper and similar give you one staging
+          database and no way to duplicate it. Two earlier revisions of the design
+          assumed disposable clones; the shipped design removes them entirely and
+          tests in place, on the one database, which is also shared with humans.
+          That forced pause and resume to become a load bearing feature rather
+          than a convenience.</li>
+
+          <li><strong>Test scenarios travel as data, not as code.</strong> They go
+          over in a single JSON-RPC call and execute in process inside an Odoo
+          savepoint that is unconditionally rolled back, with
+          <code>flush_all()</code> before and <code>invalidate_all()</code> after,
+          and in-transaction guards on mail, outbound HTTP, commits and DDL.</li>
+
+          <li><strong>Three use cases were marked as losing automation rather than
+          quietly dropped:</strong> module uninstall cannot be tested at all,
+          upgrade dry run became upgrade verification after the fact, and migration
+          scripts are never executed, only statically analysed plus a row count
+          probe. The risk each one leaves behind is written down with its severity.</li>
+
+          <li><strong>Odoo is the identity provider; there is no signup.</strong>
+          Staff sign in with their normal Odoo credentials, so removing someone in
+          Odoo removes their access here. Client credentials are Fernet encrypted
+          with a key supplied by the environment, because a container has no
+          persistent filesystem and a per-deploy key would make every stored
+          credential undecryptable.</li>
+
+          <li><strong>A per-client knowledge base that builds itself</strong> from
+          the client's GitHub repositories when one is saved, producing a coverage
+          map and a source map. Per-person GitHub tokens, three roles, and client
+          visibility decided by the role of whoever added them.</li>
+        </ul>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/alihassan770/code_pm_review" target="_blank" rel="noopener">github.com/alihassan770/code_pm_review</a>
+        <span class="private">Current repository is private</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- ---------- MCP SERVER ---------- -->
+  <article class="project rv">
+    <div class="project-body">
+      <div class="project-top">
+        <div class="title-line"><span class="pnum">04</span><h3>Odoo MCP Server</h3></div>
+        <div class="role">Sole engineer &middot; 2025</div>
+      </div>
+      <p class="summary">
+        Gives any MCP capable AI client read-only, per-user-scoped access to Odoo
+        over XML-RPC. Read-only is guaranteed structurally rather than by a flag,
+        and the server stores no credentials for anyone.
+      </p>
+
+      <div class="chips">
+        <span class="chip">MCP</span>
+        <span class="chip">Python</span>
+        <span class="chip">XML-RPC</span>
+        <span class="chip">Odoo 16 to 19</span>
+        <span class="chip">pytest</span>
+      </div>
+
+      <div class="detail">
+        <h4>Two independent layers, neither substituting for the other</h4>
+        <ul>
+          <li><strong>Scope is Odoo's job.</strong> Each client authenticates with
+          its own Odoo login and API key, so the server calls Odoo as that person
+          and Odoo's own <code>ir.model.access</code> ACLs, <code>ir.rule</code>
+          record rules and multi-company isolation decide what is visible. Nothing
+          is filtered in Python. Alice without the Inventory group gets an access
+          error on <code>stock.quant</code>; Bob the Inventory manager gets the
+          rows Bob may see. Same server, same tool.</li>
+
+          <li><strong>Read-only is this server's job, and it is structural.</strong>
+          No create, write or unlink tool is registered, so a model cannot call a
+          tool that does not exist. This carries the whole guarantee: the calling
+          user may be an administrator whose API key holds full write rights, and
+          nothing in Odoo makes an authenticated connection read-only. A method
+          allowlist backs it up as defence in depth. There is no "enable writes"
+          flag, by design.</li>
+
+          <li><strong>The bearer credential is the Odoo credential.</strong> No
+          credential store exists to leak, and revocation is native: delete the
+          API key in Odoo. The known limitation, that a client supporting only
+          OAuth discovery cannot connect yet, is documented rather than hidden,
+          with the auth module isolated so an OAuth 2.1 path can be added
+          alongside.</li>
+        </ul>
+      </div>
+
+      <div class="links">
+        <span class="private">Private repository, available on request</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ MOBILE ============ -->
+<section id="mobile">
+  <div class="section-head rv">
+    <span class="section-num">02 / MOBILE</span>
+    <h2>LAN multiplayer, no server</h2>
+    <p>Flutter &middot; Dart &middot; Riverpod &middot; Android</p>
+    <div class="rule"></div>
+  </div>
+
+  <p class="note rv">
+    Three Android games for traditional South Asian card and board games. All
+    three share an architecture: a pure Dart rules engine with zero Flutter
+    imports and a seeded RNG, a host-authoritative network layer where the host
+    plays through a loopback client so it cannot bypass validation, and UDP
+    discovery alongside TCP play. Every card face, card back, court card, avatar
+    and effect is drawn in code, and the sound effects are synthesised by a
+    script in the repository. Nothing visual or audible is a third-party asset.
+  </p>
+
+  <div class="grid3">
+
+    <div class="card rv">
+      <h3>Bhabhi Thulla</h3>
+      <div class="sub">2 to 6 players &middot; Flutter / Riverpod</div>
+      <p>
+        The full Bhabhi trick taking ruleset, including the thulla pickup, going
+        safe, and the lead skipping players already out.
+      </p>
+      <ul>
+        <li>Each client is sent only its own hand; everyone else is a card count,
+        so a tampered client has nothing to reveal.</li>
+        <li>The engine has no clock: every decision is a function of state plus a
+        seeded RNG, so any game replays exactly from its seed. That is what makes
+        the 1000 game fuzz test meaningful.</li>
+        <li>Two host-settable rule variants, independent of each other, plus an
+        optional turn timer that auto-plays the lowest legal card.</li>
+        <li>One edge case the written rules do not cover, a trick that empties
+        every remaining player at once, is resolved deliberately and pinned by a
+        test.</li>
+      </ul>
+      <div class="foot"><span>11k lines Dart</span><span>111 tests</span></div>
+    </div>
+
+    <div class="card rv">
+      <h3>Daketi</h3>
+      <div class="sub">2 to 4 players &middot; Flutter / Riverpod</div>
+      <p>
+        Stealing Bundles, the traditional rank matching game, with points scoring
+        printed on each card face so nobody does arithmetic from memory.
+      </p>
+      <ul>
+        <li>A capture is compulsory when one is available, and the engine, not the
+        UI, is the only authority on that.</li>
+        <li>A phone that drops off the Wi-Fi has 60 seconds to return to the same
+        seat with its hand and bundle intact, after which the seat is retired
+        cleanly rather than leaving the table stuck.</li>
+        <li>Ports and discovery beacons are deliberately distinct from the other
+        game's, so the two ignore each other on a shared network.</li>
+        <li>Four release APKs signed with a real upload key, not a debug
+        certificate, which is what lets Play Protect accept a sideload.</li>
+      </ul>
+      <div class="foot"><span>9.4k lines Dart</span><span>4 signed ABIs</span></div>
+    </div>
+
+    <div class="card rv">
+      <h3>Ludo: Mystic Realm</h3>
+      <div class="sub">2 to 4 players &middot; Flutter / Riverpod</div>
+      <p>
+        Ludo with a house rule: you cannot take a piece home until you have cut
+        somebody, and one cut opens home for all four pieces for the rest of the
+        game.
+      </p>
+      <ul>
+        <li>Plays on one phone passed around the table, or one device per player
+        over the same Wi-Fi, from the same engine.</li>
+        <li>The house rule needed an escape hatch: a player who has cut nobody but
+        whose remaining pieces are all in their home column has no way left to earn
+        it, so the lock lifts by itself or the table parks forever.</li>
+        <li>A fuzz test asserts that escape branch is actually reachable rather
+        than dead code.</li>
+      </ul>
+      <div class="foot"><span>8.5k lines Dart</span><span>148 tests</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CLIENT WORK ============ -->
+<section id="client">
+  <div class="section-head rv">
+    <span class="section-num">03 / CLIENT WORK</span>
+    <h2>Odoo integrations in production</h2>
+    <p>delivered on client infrastructure</p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="rows rv">
+    <div class="row">
+      <div class="row-name">ZKTeco attendance</div>
+      <div class="row-desc">Biometric devices integrated with Odoo, pulling device attendance records in and reconciling them against employees and shifts, so attendance, leave and payroll reporting run on verified check-in data instead of manual entry.</div>
+    </div>
+    <div class="row">
+      <div class="row-name">Firebase / Firestore</div>
+      <div class="row-desc">A real-time synchronisation pipeline between Odoo and Google Firestore, pushing and managing data across both systems for cloud-based visibility to external applications.</div>
+    </div>
+    <div class="row">
+      <div class="row-name">Lightbug GPS</div>
+      <div class="row-desc">Live location and operational summary of field machinery and vehicles brought into Odoo, used to optimise field operations and support maintenance scheduling.</div>
+    </div>
+    <div class="row">
+      <div class="row-name">CheckProof</div>
+      <div class="row-desc">Machine usage data pushed from Odoo to CheckProof for real-time maintenance tracking, keeping service timely and reducing equipment downtime.</div>
+    </div>
+    <div class="row">
+      <div class="row-name">Quipt</div>
+      <div class="row-desc">Custom two-way integration synchronising orders, warehouse data and product information between Quipt and Odoo for unified inventory control.</div>
+    </div>
+    <div class="row">
+      <div class="row-name">Real estate portals</div>
+      <div class="row-desc">A dual customer and investor portal. Customers access their files, view installment plans and submit service requests; investors get a consolidated view of land and building investments with detailed insights and management tools.</div>
+    </div>
+    <div class="row">
+      <div class="row-name">Reports and dashboards</div>
+      <div class="row-desc">Custom PDF and XLSX reports across sales, inventory and operations, plus interactive real-time dashboards built for decision makers.</div>
+    </div>
+    <div class="row">
+      <div class="row-name">Website and POS</div>
+      <div class="row-desc">Odoo website and Point of Sale customisation across multiple customer projects: product page and cart work in JavaScript and jQuery, interactive product cards with custom widgets, new functional buttons, and payment gateway integration for secure online transactions.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section id="stack">
+  <div class="section-head rv">
+    <span class="section-num">04 / STACK</span>
+    <h2>What I reach for</h2>
+    <p>and what I have shipped with</p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="skillgrid rv">
+    <div class="skillgroup">
+      <h4>Core</h4>
+      <p>Python 3.12, Odoo 16 to 20 (ORM, OWL, QWeb, security rules, multi-company), PostgreSQL, SQL, FastAPI, XML-RPC and JSON-RPC.</p>
+    </div>
+    <div class="skillgroup">
+      <h4>Frontend</h4>
+      <p>OWL 2, QWeb, JavaScript, jQuery, SCSS, Jinja2, Flutter and Dart with Riverpod.</p>
+    </div>
+    <div class="skillgroup">
+      <h4>Infrastructure</h4>
+      <p>Docker and cgroup limits, nginx, Linux (Ubuntu), Railway, S3, systemd, Git.</p>
+    </div>
+    <div class="skillgroup">
+      <h4>Testing</h4>
+      <p>pytest, Playwright, Flutter widget and integration tests, seeded fuzz testing, browser-driven functional suites.</p>
+    </div>
+    <div class="skillgroup">
+      <h4>AI integration</h4>
+      <p>Anthropic SDK, DeepSeek text and vision, Model Context Protocol servers, schema validated structured output.</p>
+    </div>
+    <div class="skillgroup">
+      <h4>Security</h4>
+      <p>Fernet secret storage, argon2id and PBKDF2 hashing, HMAC signed single-use tokens, RBAC, audit logging, record level access control.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BACKGROUND ============ -->
+<section id="background">
+  <div class="section-head rv">
+    <span class="section-num">05 / BACKGROUND</span>
+    <h2>Roles and education</h2>
+    <p>Lahore, Pakistan</p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="rows rv">
+    <div class="row">
+      <div class="row-name">HSxTECH<span class="when">2023 to present</span></div>
+      <div class="row-desc">Python / Odoo developer. Product engineering across the four systems above, plus REST API work, Docker-based deployment, and mentoring junior developers on Python standards.</div>
+    </div>
+    <div class="row">
+      <div class="row-name">ERP Vision<span class="when">2022 to 2023</span></div>
+      <div class="row-desc">Python / Odoo developer, moved from intern to full-time during the internship. PDF and XML reports, website and Point of Sale customisation, external API integrations and the Firestore synchronisation pipeline.</div>
+    </div>
+    <div class="row">
+      <div class="row-name">BS Information Technology<span class="when">2018 to 2022</span></div>
+      <div class="row-desc">University of the Punjab, Lahore.</div>
+    </div>
+    <div class="row">
+      <div class="row-name">FSc Pre-Engineering<span class="when">2016 to 2018</span></div>
+      <div class="row-desc">Punjab College, Lahore.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="who">Ali Hassan<span>Python &amp; Odoo engineer &middot; Lahore, Pakistan</span></div>
+    <div class="footer-links">
+      <a href="mailto:mehar4276@gmail.com">mehar4276@gmail.com</a>
+      <a href="tel:+923055417905">+92 305 5417905</a>
+      <a href="https://github.com/alihassan770" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button class="close" aria-label="Close">&times;</button>
+  <img alt="">
+  <div class="cap"></div>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* ---- theme ---- */
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (e) {}
+  if (stored === 'dark' || stored === 'light') root.setAttribute('data-theme', stored);
+
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var current = root.getAttribute('data-theme') || (prefersDark ? 'dark' : 'light');
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  /* ---- scroll progress + sticky nav border ---- */
+  var bar = document.getElementById('progress');
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    nav.classList.toggle('stuck', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- reveal on scroll ---- */
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---- active nav link ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a, i) { a.classList.toggle('active', sections[i] === e.target); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { if (s) spy.observe(s); });
+  }
+
+  /* ---- lightbox ---- */
+  var lb = document.getElementById('lightbox');
+  var lbImg = lb.querySelector('img');
+  var lbCap = lb.querySelector('.cap');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = img.dataset.cap || '';
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+})();
+</script>
+
+</body>
+</html>
